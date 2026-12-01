@@ -2,6 +2,7 @@
 @font-face { font-family: "Serenity"; src: url("assets/diseno/serenity.woff") format("woff"); font-display: block; }
 
 :root {
+  color-scheme: only light;
   --papel: #eee;
   --oscuro: #4c4945;
   --tinta: #100f0d;
@@ -21,15 +22,18 @@ body.cerrada { overflow: hidden; height: 100vh; height: 100dvh; }
 .lienzo-invitacion { height: calc(3504 * var(--k)); background: var(--papel); }
 
 #inicio {
-  position: fixed; inset: 0; z-index: 20; overflow: hidden;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; overflow: hidden;
   background: var(--oscuro);
   transition: opacity .2s ease, visibility .2s;
 }
 #inicio.fuera { opacity: 0; visibility: hidden; }
 .lienzo-inicio {
   --k: min(100vw / 345, 430px / 345, 100vh / 690);
-  --k: min(100vw / 345, 430px / 345, 100dvh / 690);
   height: calc(722.8 * var(--k));
+}
+/* Una variable no ignora unidades desconocidas: dvh solo si el navegador la entiende. */
+@supports (height: 100dvh) {
+  .lienzo-inicio { --k: min(100vw / 345, 430px / 345, 100dvh / 690); }
 }
 
 /* ---------- Piezas ---------- */
@@ -53,8 +57,8 @@ img.foto { object-fit: cover; filter: sepia(.12) saturate(.9); }
   left: calc((var(--cx) - 200) * var(--k)); top: calc(var(--y) * var(--k));
   width: calc(400 * var(--k)); text-align: center; white-space: nowrap;
   font-weight: 400; color: var(--tinta);
-  font-size: calc(var(--f) * var(--k));
-  line-height: calc(var(--l) * var(--k));
+  font-size: calc(var(--f) * var(--k) * var(--tz, 1));
+  line-height: calc(var(--l) * var(--k) * var(--tz, 1));
   letter-spacing: calc(var(--s, 0) * var(--k));
 }
 .ci { font-family: "Cinzel", serif; color: #000; }
@@ -79,7 +83,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #bdab9b; outline-offs
 .pildora { border-radius: 999px; }
 #btn-iniciar { background: #747655; }
 /* área táctil más grande que la píldora */
-#btn-iniciar::after { content: ""; position: absolute; inset: -14px -18px; }
+#btn-iniciar::after { content: ""; position: absolute; top: -14px; right: -18px; bottom: -14px; left: -18px; }
 .arena { background: #bdab9b; }
 a.arena[href]:active { filter: brightness(.9); }
 
@@ -94,7 +98,7 @@ a.arena[href]:active { filter: brightness(.9); }
 .sonando .ico-pausa { display: block; }
 
 /* ---------- Foto con bordes rasgados ---------- */
-.rasgado { clip-path: url(#rasgado); }
+.rasgado { -webkit-clip-path: url(#rasgado); clip-path: url(#rasgado); }
 .rasgado img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.1) saturate(.95); }
 
 /* ---------- Animaciones de entrada ---------- */
