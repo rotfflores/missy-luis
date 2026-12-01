@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-SALIDA = RAIZ / "Invitacion Missy y Luis.pdf"
+SALIDA = RAIZ / "Invitacion Missy y Alonso.pdf"
 ASSETS = (RAIZ / "assets").as_uri()
 NAVEGADORES = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -25,7 +25,7 @@ if enlace and not enlace.startswith(("https://", "http://")):
 capa = f'<a href="{html.escape(enlace)}"></a>' if enlace else ""
 
 pagina = f"""<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>Missy &amp; Luis</title>
+<html lang="es"><head><meta charset="utf-8"><title>Missy &amp; Alonso</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel&display=block" rel="stylesheet">
 <style>
 @page {{ size: 810pt 1440pt; margin: 0; }}
@@ -38,7 +38,7 @@ p {{ left: 0; width: 810pt; text-align: center; white-space: nowrap; }}
 a {{ inset: 0; }}
 </style></head><body>
 <img src="{ASSETS}/monograma.png" style="left:199pt; top:115pt; width:383pt">
-<p class="gris" style="top:497pt; font-size:40pt; line-height:50pt">MISSY &amp; LUIS</p>
+<p class="gris" style="top:497pt; font-size:40pt; line-height:50pt">MISSY &amp; ALONSO</p>
 <p style="top:620pt; font-size:29pt; line-height:37pt; letter-spacing:.1em; text-indent:.1em">“TOCA EL SOBRE PARA VER LA<br>INVITACIÓN DIGITAL”</p>
 <img src="{ASSETS}/sobre.png" style="left:-4.7pt; top:666.8pt; width:849.8pt">
 <img src="{ASSETS}/sello.png" style="left:324.8pt; top:1004.2pt; width:167.5pt">

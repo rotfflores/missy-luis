@@ -1,22 +1,8 @@
-// Pega aquí el enlace de Google Maps de la recepción cuando lo tengas.
-const UBICACION_RECEPCION = "";
-
 // Hora de la misa (Durango, UTC-6).
 const FECHA_BODA = new Date("2026-12-26T16:00:00-06:00");
 
 const $ = (id) => document.getElementById(id);
 const cancion = $("cancion");
-
-if (UBICACION_RECEPCION) {
-  const boton = $("ubicacion-recepcion");
-  boton.href = UBICACION_RECEPCION;
-  boton.target = "_blank";
-  boton.rel = "noopener";
-  boton.setAttribute("aria-label", "Ubicación de la recepción");
-  const texto = $("ubicacion-recepcion-texto");
-  texto.textContent = "UBICACIÓN";
-  texto.style.setProperty("--f", 13.14);
-}
 
 /* ---------- Música ---------- */
 function reproducir() {
